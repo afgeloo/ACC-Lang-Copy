@@ -1,0 +1,854 @@
+@font-face {
+  font-family: 'Fredoka';
+  src: url('../static/fonts/Fredoka-VariableFont.ttf') format('truetype');
+}
+
+body {
+  font-family: 'Fredoka', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, #f8f8f8 0%, #e1e1e1 100%);
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+body.dark-mode {
+  background: #262038;
+}
+
+body.dark-mode .editor-container,
+body.dark-mode .compiler-log-container,
+body.dark-mode .main-right-container {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0px 4px 8px rgba(255, 255, 255, 0.205) inset,
+    0px 8px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background 0.5s ease, box-shadow 0.5s ease, border 0.5s ease;
+}
+
+body.dark-mode .editor-tab,
+body.dark-mode .compiler-log-tab,
+body.dark-mode .table-tab {
+  background-color: #282a36; /* Changed from #1B2331 to #282a36 */
+  color: white;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.dark-mode .editor,
+body.dark-mode .line-numbers,
+body.dark-mode .compiler-log,
+body.dark-mode .table-container {
+  background-color: #282a36; /* Changed from #1B2331 to #282a36 */
+  color: white;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.dark-mode .table-wrapper th {
+  background-color: #1a344d;
+  color: white;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.dark-mode .table-wrapper tr:nth-child(odd) {
+  background-color: #224361;
+  transition: background-color 0.5s ease;
+}
+
+body.dark-mode .table-wrapper tr:nth-child(even) {
+  background-color: #2a374e;
+  transition: background-color 0.5s ease;
+}
+
+body.dark-mode .editor::placeholder {
+  color: #999;
+  transition: color 0.5s ease;
+}
+
+body.dark-mode .compiler-log {
+  color: #ff2727;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.dark-mode .tooltip {
+  background: #3d5b8fbb;
+  color: #f0e6ee;
+  border-color: #3d5b8fbb;
+  transition: background 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+}
+
+body.dark-mode .tooltip::after {
+  border-color: #3d5b8fbb transparent transparent transparent;
+}
+
+/* Scrollbar styles */
+body.dark-mode ::-webkit-scrollbar {
+  width: 12px;
+}
+
+body.dark-mode ::-webkit-scrollbar-track {
+  background: #1b2331;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+  background-color: #3d5b8f;
+  border-radius: 10px;
+  border: 3px solid #1b2331;
+}
+
+body ::-webkit-scrollbar {
+  width: 12px;
+}
+
+body ::-webkit-scrollbar-track {
+  background: #f8f8f8;
+}
+
+body ::-webkit-scrollbar-thumb {
+  background-color: #c1c1c1;
+  border-radius: 10px;
+  border: 3px solid #f8f8f8;
+}
+
+body ::-webkit-scrollbar-button {
+  display: none;
+}
+
+body .editor-container,
+body .compiler-log-container,
+body .main-right-container,
+body .editor-tab,
+body .compiler-log-tab,
+body .table-tab,
+body .editor,
+body .line-numbers,
+body .compiler-log,
+body .table-container,
+body .table-wrapper tr:nth-child(odd),
+body .table-wrapper tr:nth-child(even),
+body .editor::placeholder,
+body .tooltip {
+  transition: background-color 0.5s ease, color 0.5s ease, box-shadow 0.5s ease,
+    border 0.5s ease;
+}
+
+body .table-wrapper th {
+  transition: background-color 0.5s ease;
+}
+
+.app-container {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/*Switch type="checkbox"*/
+.switch {
+  cursor: pointer;
+  position: relative;
+  width: 52px;
+  height: 32px;
+  border: 1px solid #bebebe;
+  border-radius: 28px;
+  outline: 0;
+  box-sizing: border-box;
+  background-color: #dfdfdf;
+  appearance: none;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+.switch:before {
+  content: ' ';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50px;
+  height: 30px;
+  border-radius: 27px;
+  background-color: #fdfdfd;
+  transition: transform 0.35s cubic-bezier(0.45, 1, 0.4, 1);
+}
+
+.switch:after {
+  content: ' ';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  background-color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transition: transform 0.35s cubic-bezier(0.4, 0.4, 0.25, 1.35);
+}
+
+.switch:checked {
+  border-color: #1aad19;
+  background-color: #1aad19;
+}
+
+.switch:checked:before {
+  transform: scale(0);
+}
+
+.switch:checked:after {
+  transform: translateX(20px);
+}
+
+/* Background orbs */
+
+.contain {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.background-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+@keyframes ellipse-1 {
+  0% {
+    right: 0px;
+    top: -100px;
+  }
+  25% {
+    right: 100px;
+    top: -50px;
+  }
+  50% {
+    right: 200px;
+    top: 700px;
+  }
+  75% {
+    right: 300px;
+    top: 600px;
+  }
+  100% {
+    right: 0px;
+    top: 400px;
+  }
+}
+
+@keyframes ellipse-2 {
+  0% {
+    left: 0px;
+    top: 0px;
+  }
+  25% {
+    left: 200px;
+    top: 50px;
+  }
+  50% {
+    left: 400px;
+    top: 100px;
+  }
+  75% {
+    left: 300px;
+    top: -300px;
+  }
+  100% {
+    left: 0px;
+    top: 0px;
+  }
+}
+.ellipse-1,
+.ellipse-1 * {
+  box-sizing: border-box;
+}
+.ellipse-1 {
+  animation: ellipse-1 10s linear 0s infinite alternate;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 139, 253, 0.322) 25%,
+    rgba(41, 158, 226, 0.322) 100%
+  );
+  border-radius: 100%;
+  width: 613.19px;
+  height: 1053.81px;
+  position: absolute;
+  transform-origin: 10 0;
+  transform: rotate(59.45deg) scale(1, 1);
+  filter: blur(150px);
+  z-index: 7;
+}
+
+.ellipse-2,
+.ellipse-2 * {
+  box-sizing: border-box;
+}
+.ellipse-2 {
+  animation: ellipse-2 10s linear 0s infinite alternate;
+  background: linear-gradient(
+    180deg,
+    rgba(237, 54, 22, 0.322) 0%,
+    rgba(226, 152, 41, 0.322) 100%
+  );
+  border-radius: 100%;
+  width: 613.19px;
+  height: 1053.81px;
+  position: absolute;
+  transform-origin: 10 0;
+  transform: rotate(-59.45deg) scale(1, 1);
+  filter: blur(150px);
+  z-index: 7;
+}
+
+/* Navbar */
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin: 10px;
+  z-index: 10;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-left button {
+  background-color: transparent;
+  border: none;
+  margin-right: 15px;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  transition: transform 0.1s;
+}
+
+.navbar-left button:active {
+  transform: scale(0.98);
+}
+
+.navbar-left button img {
+  width: 40px;
+  height: 40px;
+  vertical-align: middle;
+  transition: opacity 0.1s;
+}
+
+.navbar-left button:active img {
+  opacity: 0.7;
+}
+
+.shine {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  vertical-align: middle;
+  padding: 1px;
+}
+
+.shine img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-20deg);
+  opacity: 0;
+  transition: opacity 0.3s, left 1s;
+  pointer-events: none;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.shine:hover::after {
+  opacity: 1;
+  left: 150%;
+  animation: none;
+}
+
+@keyframes shine {
+  0% {
+    left: -150%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
+/*tooltip*/
+.con-tooltip {
+  position: relative;
+  display: inline-block;
+  transition: all 0.3s ease-in-out;
+  cursor: default;
+}
+
+/*tooltip */
+.tooltip {
+  visibility: hidden;
+  z-index: 1;
+  opacity: 0.4;
+  width: 60%;
+  margin-left: 10px;
+  padding: 0px 20px;
+
+  background: #333333d8;
+  color: #f0e6ee;
+
+  position: absolute;
+  top: -140%;
+  left: -25%;
+
+  border-radius: 9px;
+  font: 16px;
+  text-align: center;
+
+  transform: translateY(9px);
+  transition: all 0.3s ease-in-out;
+
+  box-shadow: 0 0 3px rgba(56, 54, 54, 0.86);
+}
+
+/* tooltip  after*/
+.tooltip::after {
+  content: ' ';
+  width: 0;
+  height: 0;
+
+  border-style: solid;
+  border-width: 12px 12.5px 0 12.5px;
+  border-color: #333333d8 transparent transparent transparent;
+
+  position: absolute;
+}
+
+.con-tooltip:hover .tooltip {
+  visibility: visible;
+  transform: translateY(-10px);
+  opacity: 1;
+  transition: 0.3s linear;
+  animation: odsoky 1s ease-in-out infinite alternate;
+}
+@keyframes odsoky {
+  0% {
+    transform: translateY(6px);
+  }
+
+  100% {
+    transform: translateY(1px);
+  }
+}
+
+.bottom .tooltip {
+  top: 115%;
+  left: -26%;
+}
+
+.bottom .tooltip::after {
+  top: -22%;
+  left: 18%;
+  transform: rotate(180deg);
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.logo-container {
+  margin-right: 40px;
+}
+
+.logo-container img {
+  width: 200px;
+  height: auto;
+}
+
+/* Main */
+
+.main-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 15px;
+  margin: 0 10px;
+  z-index: 1;
+}
+
+.main-left-container {
+  display: grid;
+  grid-template-rows: 3fr 1fr;
+  gap: 15px;
+  height: calc(100vh - 100px);
+}
+
+.editor-container {
+  background: linear-gradient(
+    107.95deg,
+    rgba(250, 225, 225, 0.425) 0%,
+    rgba(241, 241, 241, 0.342) 48.5%,
+    rgba(248, 244, 228, 0.384) 97%
+  );
+  border-radius: 10px;
+  padding-top: 10px;
+  padding-bottom: 20px;
+  padding-left: 20px; /* Add padding to create space */
+  padding-right: 20px; /* Add padding to create space */
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0px 4px 8px white inset, 0px 8px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #ddd;
+  height: calc(60vh - 150px); 
+  overflow-y: auto; 
+  }
+
+.editor-tab {
+  margin-right: 15px;
+  margin-left: 0;
+}
+
+.tab-shape {
+  display: inline-flex;
+  align-items: center;
+  background-color: #fff;
+  padding: 5px 10px;
+  border-radius: 5px 5px 0 0;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tab-text {
+  margin: 0;
+}
+
+.editor-wrapper {
+  display: flex;
+  flex: 1;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.line-numbers {
+  width: 10px;
+  padding: 10px;
+  text-align: right;
+  color: #333;
+  background-color: #ffff;
+  border-radius: 0 0 0 10px;
+  overflow: hidden;
+  font-family: monospace;
+  font-size: 14px;
+  height: calc(100% - 20px);
+}
+
+.editor {
+  resize: none;
+  width: calc(100% - 100px);
+  border: none;
+  font-family: monospace;
+  font-size: 14px;
+  outline: none;
+  padding: 10px;
+  background-color: #ffff;
+  border-radius: 0 10px 10px 0;
+  height: calc(100% - 20px);
+}
+
+.compiler-log-container {
+  background: linear-gradient(
+    107.95deg,
+    rgba(250, 225, 225, 0.425) 0%,
+    rgba(241, 241, 241, 0.342) 48.5%,
+    rgba(248, 244, 228, 0.384) 97%
+  );
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-shadow: 0px 4px 8px white inset, 0px 8px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #ddd;
+  padding: 10px 20px 10px 20px;
+  height: 350px;
+}
+
+.compiler-log {
+  background-color: #fff;
+  border-radius: 0 10px 10px 10px;
+  margin: 0px;
+  padding: 10px;
+  font-family: monospace;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  color: #333;
+  height: calc(100% - 20px);
+  overflow-y: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  color: #ff0000;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.compiler-log-tab {
+  margin-right: 15px;
+  background-color: #ffff;
+  border-radius: 5px 5px 0 0;
+  width: 120px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tab-text-compiler-log {
+  margin-left: 5px;
+}
+
+/* Table */
+
+.main-right-container {
+  background: linear-gradient(
+    107.95deg,
+    rgba(250, 225, 225, 0.425) 0%,
+    rgba(241, 241, 241, 0.342) 48.5%,
+    rgba(248, 244, 228, 0.384) 97%
+  );
+  border-radius: 10px;
+  box-shadow: 0px 4px 8px white inset, 0px 8px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #ddd;
+  padding: 20px;
+  height: calc(89vh - 40px);
+}
+
+.table-tab {
+  background-color: #ffff;
+  border-radius: 5px 5px 0 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  width: 55px;
+  padding: 3px;
+  overflow-y: auto;
+}
+
+.tab-text-table {
+  margin-left: 5px;
+}
+
+.table-container {
+  background-color: #fff;
+  width: 100%;
+  border-radius: 0 10px 10px 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  height: calc(100% - 20px);
+  overflow-y: auto;
+}
+
+.table-wrapper {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-wrapper thead {
+  border-bottom: 2px solid #d6d6cf;
+}
+
+.table-wrapper th {
+  padding: 10px;
+  background-color: #e7e6e1;
+}
+
+.table-wrapper td {
+  padding: 5px;
+  text-align: center;
+}
+
+.table-wrapper tr:nth-child(even) {
+  background-color: #f1f0eb;
+  transition: background-color 0.5s ease;
+}
+.table-wrapper tr:nth-child(odd) {
+  background-color: #ffffff;
+  transition: background-color 0.5s ease;
+}
+
+/* make the compiler log area a column flexbox */
+.compiler-log-container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1. Make the wrapper fill its parent and serve as positioning context */
+.compiler-output {
+  position: relative;
+  flex: 1; /* if you still want it to flex */
+  /* remove any display: flex / flex-direction here,
+     since we’re absolutely positioning the children */
+}
+
+/* 2. Have the compiler log fill the wrapper */
+.compiler-log {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0; /* reset default <pre> margins */
+  overflow-y: auto; /* scroll within the log if needed */
+  z-index: 1; /* behind the terminal */
+}
+
+/* 3. Have the terminal fill the same area, on top */
+#terminal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% - 10px) !important;
+  height: 100% !important; 
+  z-index: 2;         /* in front */
+  display: none;      /* you already toggle this in JS */
+  overflow: hidden;
+  border-radius: 0 10px 10px 10px !important;
+  padding: 10px 0px 10px 10px !important;
+  overflow-wrap: break-word !important;
+  height: calc(100% - 20px) !important;
+  background-color: #ffffff !important;
+  transition: background-color 0.5s ease; 
+  padding-right: 0px !important; /* Add padding to create space */
+}
+
+body.dark-mode #terminal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% - 10px) !important;
+  height: 100% !important; 
+  z-index: 2;         /* in front */
+  display: none;      /* you already toggle this in JS */
+  overflow: hidden;
+  border-radius: 0 10px 10px 10px !important;
+  padding: 10px 0px 10px 10px !important;
+  overflow-wrap: break-word !important;
+  height: calc(100% - 20px) !important;
+  background-color:#282a36 !important;
+  transition: background-color 0.5s ease; 
+  padding-right: 0px !important; /* Add padding to create space */
+}
+
+/* Override default xterm-viewport styles and integrate light/dark mode themes */
+.xterm-viewport {
+  background-color: var(--xterm-bg, #ffffff);
+  color: var(--xterm-color, #000000);
+  transition: background-color 0.5s ease, color 0.5s ease;
+  color: #000000 !important; /* Ensure text is black in light mode */
+  font-family: monospace !important; /* Match compiler log font */
+  font-size: 14px !important; /* Match compiler log font size */
+}
+
+/* Light mode variables */
+body.light-mode .xterm-viewport .xterm-dom-renderer-owner-1 .xterm-rows {
+  --xterm-bg: #ffffff;
+}
+
+/* Dark mode variables */
+body.dark-mode .xterm-viewport {
+  --xterm-bg: #282a36;
+  --xterm-color: #ffffff;
+  --padding-right: 0px;
+}
+
+.xterm-viewport {
+  background-color: var(--xterm-bg, #ffffff) !important;
+  transition: background-color 0.5s ease, color 0.5s ease !important;
+}
+
+body.light-mode .xterm-viewport {
+  --xterm-bg: #ffffff;
+}
+
+body.dark-mode .xterm-viewport {
+  --xterm-bg: #282a36;
+  --xterm-color: #ffffff;
+  --padding-right: 0px;
+}
+
+.xterm-dom-renderer-owner-1 .xterm-rows span {
+  color: #000000 !important;
+}
+
+body.dark-mode .xterm-dom-renderer-owner-1 .xterm-rows span {
+  color: #ffffff !important;
+}
+
+.xterm-dom-renderer-owner-1 .xterm-rows .xterm-cursor.xterm-cursor-outline {
+  outline: 1px solid #000000 !important;
+  outline-offset: -1px;
+}
+
+.xterm-dom-renderer-owner-1
+  .xterm-rows
+  .xterm-cursor.xterm-cursor-blink.xterm-cursor-block {
+  background-color: #000000 !important;
+}
+
+body.dark-mode
+  .xterm-dom-renderer-owner-1
+  .xterm-rows
+  .xterm-cursor.xterm-cursor-outline {
+  outline: 1px solid #ffffff !important;
+  outline-offset: -1px;
+}
+
+body.dark-mode
+  .xterm-dom-renderer-owner-1
+  .xterm-rows
+  .xterm-cursor.xterm-cursor-blink.xterm-cursor-block {
+  background-color: #ffffff !important;
+}
+
+.xterm {
+    cursor: text;
+    position: relative;
+    user-select: none;
+    -ms-user-select: none;
+    -webkit-user-select: none;
+    height: 100% !important;
+}
+
+.xterm-screen {
+  height: 100% !important;
+  width: 100% !important;
+}
+
+.xterm-dom-renderer-owner-1 .xterm-rows {
+  height: 100% !important; 
+  font-size: 12px !important;
+}
+
+.xterm-rows > div {
+  height: 13px !important;     /* Make the rows shorter */
+  line-height: 12px !important; /* Align text to row height */
+  width: 100% !important;
+}
+
+.xterm-rows {
+  min-height: calc(26 * 1em) !important; /* Assuming each row is approximately 1em in height */
+  width: 100% !important;
+  overflow-y: hidden; /* Prevent overflow */
+}
